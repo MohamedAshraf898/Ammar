@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Local preview: renders a Bunna page with a mocked Salla SDK.
+     Usage: preview/index.html?page=index   (page = body class Raed uses: index, product-index, product-single, cart, page-single, ...)
+     Build first: node tools/build.js   (writes dist/bunna.css + dist/bunna.js) -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunna preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&display=swap">
+  <style>html,body{margin:0;background:#fff} main{display:block}</style>
+  <link rel="stylesheet" href="../dist/bunna.css">
+  <script>window.BN = { ASSET_BASE: '../assets/' }; window.BN_PREVIEW_ASSETS = '../assets/';</script>
+  <script src="mock-salla.js"></script>
+</head>
+<body>
+  <!-- Stand-ins for the parts of the Raed theme that BN restyles in place -->
+  <div id="bn-theme-stub"></div>
+  <main></main>
+  <script>
+    var page = new URLSearchParams(location.search).get('page') || 'index';
+    document.body.classList.add(page);
+  </script>
+  <script src="../dist/bunna.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* About Us — Figma 438:4979 (desktop) / 428:6046 (mobile) */
+.bn-page-about { font-family: var(--bn-font-ui); background: #fff; overflow: hidden; }
+.bn-page-about img { display: block; }
+.bn-about-m { display: none !important; }
+
+/* hero 438:5060 */
+.bn-about-hero { position: relative; height: 515px; overflow: hidden; }
+.bn-about-hero picture { position: absolute; inset: 0; }
+.bn-about-hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 76.5%; }
+.bn-about-hero__txt { position: absolute; right: 33px; top: 50%; transform: translateY(-50%); width: 609px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; text-align: right; }
+.bn-about-hero__t { margin: 0; font-family: var(--bn-font-ui); font-weight: 700; font-size: 40px; line-height: 40px; color: #fff; }
+.bn-about-hero__s { font-family: var(--bn-font-ui); font-weight: 500; font-size: 24px; line-height: 28px; color: #fff; white-space: nowrap; }
+
+/* body 438:5124 */
+.bn-about-body { max-width: 1440px; margin: 34px auto 0; padding-bottom: 94px; display: flex; flex-direction: column; gap: 104px; }
+
+.bn-about-intro { display: flex; flex-direction: column; gap: 50px; }
+.bn-about-intro__p { padding: 10px 40px; max-width: 1349px; font-family: var(--bn-font-din); font-weight: 500; font-size: 35px; line-height: 50px; color: #000; text-align: right; }
+.bn-about-media { position: relative; padding: 0 40px; }
+.bn-about-media__row { display: flex; justify-content: space-between; gap: 16px; }
+.bn-about-video { position: relative; width: 512px; height: 508px; flex-shrink: 0; overflow: hidden; }
+.bn-about-video__img, .bn-about-pour__img { width: 100%; height: 100%; object-fit: cover; }
+.bn-about-video__play { position: absolute; left: 50%; top: 50%; width: 93px; height: 93px; transform: translate(-50%, -50%); }
+.bn-about-pour { width: 822px; height: 507px; flex-shrink: 1; min-width: 0; overflow: hidden; }
+.bn-about-badge { position: absolute; left: 17px; top: -63px; width: 160px; height: 160px; animation: bn-about-spin 24s linear infinite; }
+@keyframes bn-about-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bn-about-badge { animation: none; } }
+
+.bn-about-feats { min-height: 173px; padding: 0 56px; display: flex; justify-content: space-between; align-items: flex-start; }
+.bn-about-feat { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; width: 292px; }
+.bn-about-feat--1 { width: 304px; }
+.bn-about-feat__ic { position: relative; display: block; width: 94px; height: 88px; overflow: hidden; }
+.bn-about-feat__ic img { position: absolute; max-width: none; }
+.bn-about-feat__ic--cup img { height: 141.64%; left: -11.97%; top: -22.95%; width: 132.98%; }
+.bn-about-feat__ic--box { width: 88px; } .bn-about-feat__ic--box img { height: 136.61%; left: -23.29%; top: -20.22%; width: 136.99%; }
+.bn-about-feat__ic--beans { width: 90px; } .bn-about-feat__ic--beans img { height: 136.24%; left: -21.24%; top: -10.63%; width: 134.41%; }
+.bn-about-feat__txt { display: flex; flex-direction: column; gap: 12px; }
+.bn-about-feat__t { font-family: var(--bn-font-din); font-weight: 500; font-size: 22px; line-height: 22px; color: #000; }
+.bn-about-feat__d { font-family: var(--bn-font-din); font-weight: 400; font-size: 18px; line-height: 22px; color: #000; }
+
+.bn-about-story { padding: 0 56px; display: flex; gap: 25px; align-items: flex-start; }
+.bn-about-story__txt { flex: 0 1 794px; display: flex; flex-direction: column; gap: 24px; padding: 16px 0; text-align: right; }
+.bn-about-story__head { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.bn-about-story__lbl { font-family: var(--bn-font-ui); font-weight: 700; font-size: 24px; line-height: 24px; color: var(--bn-brown); }
+.bn-about-story__t { margin: 0; font-family: var(--bn-font-ui); font-weight: 500; font-size: 36px; line-height: 1.5; color: #122847; }
+.bn-about-story__p { font-family: var(--bn-font-ui); font-weight: 400; font-size: 24px; line-height: 40px; color: #45556c; }
+.bn-about-story__media { width: 525px; height: 525px; flex-shrink: 0; margin-inline-start: auto; overflow: hidden; }
+.bn-about-story__img { width: 100%; height: 100%; object-fit: cover; }
+
+.bn-about-people { display: flex; flex-direction: column; gap: 24px; }
+.bn-about-people__head { padding: 0 16px; max-width: 1025px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; text-align: right; }
+.bn-about-people__t { margin: 0; font-family: var(--bn-font-ui); font-weight: 500; font-size: 32px; line-height: 32px; color: #122847; }
+.bn-about-people__s { font-family: var(--bn-font-ui); font-weight: 400; font-size: 24px; line-height: 24px; color: #45556c; }
+.bn-about-people__row { display: flex; gap: 24px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.bn-about-people__row::-webkit-scrollbar, .bn-about-revs__row::-webkit-scrollbar { display: none; }
+.bn-about-person { width: 660px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
+.bn-about-person__media { width: 100%; height: 447px; overflow: hidden; }
+.bn-about-person__img { width: 100%; height: 100%; object-fit: cover; }
+.bn-about-person__txt { font-family: var(--bn-font-ui); font-weight: 400; font-size: 24px; line-height: 32px; color: #000; text-align: right; }
+.bn-about-person__t { font-weight: 500; }
+
+.bn-about-revs { min-height: 369px; padding: 0 56px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.bn-about-revs__h { height: 50px; display: flex; align-items: center; justify-content: center; }
+.bn-about-revs__h h2 { margin: 0; font-family: var(--bn-font-ui); font-weight: 700; font-size: 24px; line-height: 28px; color: #000; }
+.bn-about-revs__row { align-self: stretch; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; margin: 0 -56px 0; padding: 0 56px; }
+.bn-about-rev { width: 360px; flex-shrink: 0; background: #fbfbfb; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; text-align: right; }
+.bn-about-rev__q { width: 24px; height: 19px; object-fit: contain; }
+.bn-about-rev__t { font-family: var(--bn-font-ui); font-weight: 500; font-size: 18px; line-height: 28px; color: #000; }
+.bn-about-rev__foot { display: flex; align-items: center; gap: 8px; }
+.bn-about-rev__av { width: 44px; height: 44px; border-radius: 50%; background: var(--bn-brown); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-family: var(--bn-font-ui); font-size: 18px; line-height: 18px; flex-shrink: 0; }
+.bn-about-rev__who { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.bn-about-rev__n { font-family: var(--bn-font-ui); font-weight: 500; font-size: 18px; line-height: 18px; color: #111; }
+.bn-about-rev__stars { display: flex; gap: 9px; width: 126px; }
+.bn-about-rev__star { width: 18px; height: 18px; }
+.bn-about-sb { position: relative; width: 400px; max-width: 100%; height: 3px; background: #d6d3d1; margin-top: 8px; }
+.bn-about-sb__t { position: absolute; right: 0; top: 0; width: 186px; height: 3px; background: var(--bn-dark); }
+
+/* tablet */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .bn-about-video { width: 38%; height: auto; aspect-ratio: 512 / 508; }
+  .bn-about-pour { width: 60%; height: auto; aspect-ratio: 822 / 507; }
+  .bn-about-feats { flex-wrap: wrap; gap: 32px; justify-content: center; }
+  .bn-about-story__media { width: 40%; height: auto; aspect-ratio: 1; }
+  .bn-about-hero__s { white-space: normal; }
+}
+
+/* mobile 428:6046 */
+@media (max-width: 767px) {
+  .bn-about-d { display: none !important; }
+  .bn-about-m { display: block !important; }
+  img.bn-about-m { display: block !important; }
+  span.bn-about-m { display: inline !important; }
+  .bn-about-hero { height: 493px; }
+  .bn-about-hero__img { object-position: 50% 65%; }
+  .bn-about-hero__txt { right: 50%; top: 122px; transform: translateX(50%); width: 300px; align-items: center; gap: 8px; text-align: center; }
+  .bn-about-hero__t { font-size: 20px; line-height: 24px; }
+  .bn-about-hero__s { font-size: 16px; line-height: 22px; white-space: normal; }
+
+  .bn-about-body { margin-top: 20px; padding-bottom: 68px; gap: 32px; }
+  .bn-about-intro { gap: 35px; }
+  .bn-about-intro__p { padding: 0 16px; font-family: var(--bn-font-ui); font-weight: 500; font-size: 14px; line-height: 22px; max-width: none; }
+  .bn-about-media { padding: 0; }
+  .bn-about-media__row { justify-content: flex-start; gap: 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .bn-about-media__row::-webkit-scrollbar { display: none; }
+  .bn-about-video { width: 191px; height: 190px; }
+  .bn-about-video__play { width: 35px; height: 35px; }
+  .bn-about-pour { width: 310px; height: 191px; flex-shrink: 0; }
+  .bn-about-badge { width: 72px; height: 72px; left: 13px; top: -36px; }
+
+  .bn-about-feats { min-height: 0; padding: 0 16px; display: grid; grid-template-columns: repeat(2, 188px); justify-content: space-between; row-gap: 28px; column-gap: 32px; }
+  .bn-about-feat, .bn-about-feat--1 { width: 188px; gap: 8px; }
+  .bn-about-feat--2 { order: 3; } .bn-about-feat--3 { order: 2; }
+  .bn-about-feat__ic { width: 60px; height: 56px; }
+  .bn-about-feat__ic--box, .bn-about-feat__ic--beans { width: 56px; }
+  .bn-about-feat__txt { gap: 8px; }
+  .bn-about-feat__t { font-size: 16px; line-height: 16px; }
+  .bn-about-feat__d { font-size: 12px; line-height: 12px; }
+
+  .bn-about-story { padding: 0 16px; flex-direction: column; gap: 24px; }
+  .bn-about-story__txt { flex: none; padding: 0; gap: 16px; }
+  .bn-about-story__head { gap: 8px; }
+  .bn-about-story__lbl { font-weight: 400; font-size: 16px; line-height: 24px; }
+  .bn-about-story__t { font-size: 20px; line-height: 20px; color: #000; }
+  .bn-about-story__p { font-family: "Alexandria", var(--bn-font-ui); font-size: 18px; line-height: 28px; color: #404040; }
+  .bn-about-story__media { width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+
+  .bn-about-people { gap: 16px; }
+  .bn-about-people__head { padding: 0 8px; gap: 8px; }
+  .bn-about-people__t { font-size: 20px; line-height: 28px; }
+  .bn-about-people__s { font-size: 16px; line-height: 24px; white-space: nowrap; }
+  .bn-about-people__head { max-width: 100%; overflow: hidden; }
+  .bn-about-rev__q { width: 30px; height: 24px; }
+  .bn-about-people__row { gap: 10px; padding: 0 8px; }
+  .bn-about-person { width: 316px; gap: 7px; }
+  .bn-about-person__media { height: 214px; }
+  .bn-about-person__txt { font-size: 13px; line-height: 18px; }
+
+  .bn-about-revs { min-height: 0; padding: 0 16px; }
+  .bn-about-revs__h { height: auto; }
+  .bn-about-revs__h h2 { font-family: var(--bn-font-din); font-weight: 500; font-size: 24px; line-height: 32px; }
+  .bn-about-revs__row { gap: 12px; margin: 0 -16px; padding: 0 16px; }
+  .bn-about-rev { width: 324px; }
+  .bn-about-rev__t { font-size: 16px; line-height: 26px; width: 292px; }
+  .bn-about-rev__av { background: #000; }
+  .bn-about-sb { width: 250px; }
+  .bn-about-sb__t { width: 120px; }
+}

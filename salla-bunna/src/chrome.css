@@ -1,0 +1,143 @@
+/* ==========================================================
+   Global chrome — header, announcement bar, footer
+   Desktop: header 366:1649, footer 268:16858 · Mobile: header 592:15848, footer 592:15725
+   ========================================================== */
+
+/* Hide Raed's own header/footer (they stay in the DOM so Salla modals keep working). */
+html.bn-chrome header.store-header,
+html.bn-chrome footer.store-footer { display: none !important; }
+html.bn-chrome body { background: var(--bn-white); }
+
+/* ---------------- header ---------------- */
+.bn-hd { position: relative; z-index: 50; width: 100%; background: var(--bn-main); }
+.bn-hd__row { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--bn-page); margin: 0 auto; }
+.bn-hd__row--desk { padding: 8px 56px 16px; } /* page frame places the 96px row at y=-8 */
+.bn-hd__row--mob { display: none; }
+
+.bn-hd__logo { display: block; flex: none; }
+.bn-hd__logo img { display: block; width: 87px; height: 64px; object-fit: cover; }
+
+.bn-hd__nav { display: flex; align-items: center; gap: 20px; }
+.bn-hd__link { position: relative; display: inline-flex; align-items: center; gap: 2px; height: 24px; color: var(--bn-black); white-space: nowrap;
+  font-family: var(--bn-font-ui); font-weight: 500; font-size: var(--bn-fs-base); line-height: 16px; }
+.bn-hd__link > span { position: relative; display: inline-block; padding-bottom: 4px; margin-top: 4px; }
+.bn-hd__link > span::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: var(--bn-black); opacity: 0; transition: opacity .2s; }
+.bn-hd__link:hover > span::after, .bn-hd__link.is-active > span::after { opacity: 1; }
+.bn-hd__link img { width: 24px; height: 24px; transition: transform .2s; }
+
+.bn-hd__dd { position: relative; }
+.bn-hd__menu { position: absolute; top: calc(100% + 12px); inset-inline-start: 0; min-width: 180px; padding: 8px 0; background: var(--bn-white);
+  border: 1px solid var(--bn-border); box-shadow: 0 8px 24px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(4px); transition: .18s; z-index: 60; }
+.bn-hd__menu::before { content: ""; position: absolute; inset-inline: 0; top: -12px; height: 12px; }
+.bn-hd__menu a { display: block; padding: 8px 16px; font-family: var(--bn-font-ui); font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); color: var(--bn-black); white-space: nowrap; }
+.bn-hd__menu a:hover { background: var(--bn-taupe-100); }
+.bn-hd__dd:hover .bn-hd__menu, .bn-hd__dd:focus-within .bn-hd__menu { opacity: 1; visibility: visible; transform: none; }
+.bn-hd__dd:hover .bn-hd__link img { transform: rotate(180deg); }
+
+.bn-hd__icons { display: flex; align-items: center; }
+.bn-hd__btn { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; margin: 0;
+  background: none; border: 0; cursor: pointer; color: inherit; }
+.bn-hd__btn img { display: block; }
+.bn-hd__btn:hover { opacity: .7; }
+
+/* announcement bar */
+.bn-bar { display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 16px; background: var(--bn-black); color: var(--bn-white); }
+.bn-bar__msg { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 28px; }
+.bn-bar__txt { font-family: var(--bn-font-cairo); font-weight: 700; font-size: var(--bn-fs-base); line-height: normal; color: var(--bn-white); white-space: nowrap; }
+.bn-bar__truck { width: 36.678px; height: 22.154px; flex: none; }
+.bn-bar__nav { display: none; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.bn-bar__nav img { width: 24px; height: 24px; display: block; }
+
+@media (max-width: 1023px) {
+  .bn-hd { background: #aad69c; }
+  .bn-hd__row--desk { display: none; }
+  .bn-hd__row--mob { display: flex; height: 56px; padding: 0 16px; }
+  .bn-hd__mside { display: flex; align-items: center; }
+  .bn-hd__mside--start { width: 96px; justify-content: flex-start; }
+  .bn-hd__btn--m { width: 32px; height: 32px; }
+  .bn-hd__logo--m img { width: 54px; height: 40px; }
+
+  .bn-bar { position: sticky; top: 0; z-index: 49; height: 40px; justify-content: space-between; }
+  .bn-bar__nav { display: block; }
+  .bn-bar__msg { gap: 6px; padding: 0; align-items: flex-end; }
+  .bn-bar__txt { font-family: var(--bn-font-ui); font-weight: 500; font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); }
+  .bn-bar__truck { width: 33.111px; height: 20px; }
+}
+
+/* ---------------- footer ---------------- */
+.bn-ft { background: var(--bn-black); color: var(--bn-neutral-300); min-height: 370px; display: flex; align-items: center; }
+.bn-ft a { color: inherit; text-decoration: none; }
+.bn-ft a:hover { color: var(--bn-white); }
+/* Figma: 1354px frame (px 32) whose 1322px rows overflow it to the right → content spans x 75–1397 at 1440. */
+.bn-ft__in { width: 100%; max-width: 1322px; margin: 0 auto; padding: 0; transform: translateX(16px); }
+@media (max-width: 1400px) { .bn-ft__in { padding: 0 32px; max-width: none; transform: none; } }
+.bn-ft__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.bn-ft__col { display: flex; flex-direction: column; gap: 16px; padding: 16px 0; text-align: right; }
+.bn-ft__h { margin: 0; font-family: var(--bn-font-ui); font-weight: 700; font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); color: var(--bn-main); white-space: nowrap; }
+.bn-ft__list { display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  font-family: var(--bn-font-cairo); font-weight: 500; font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); color: var(--bn-neutral-300); white-space: nowrap; }
+.bn-ft__xs { font-size: var(--bn-fs-xs); line-height: var(--bn-lh-4); }
+.bn-ft__tel { text-decoration: underline !important; text-underline-position: from-font; }
+
+.bn-ft__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; align-self: stretch; }
+.bn-ft__logo { display: block; width: 108px; height: 80px; object-fit: cover; }
+.bn-ft__about { margin: 0; width: 296px; font-family: var(--bn-font-cairo); font-weight: 500; font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); color: var(--bn-neutral-50); text-align: right; }
+.bn-ft__social { display: flex; gap: 8px; }
+.bn-ft__soc { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px;
+  background: var(--bn-neutral-800); border: 1px solid var(--bn-neutral-700); box-sizing: border-box; }
+.bn-ft__mask { display: block; width: 18.661px; height: 18.661px; background: var(--bn-neutral-300);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.bn-ft__svg img { display: block; width: 19px; height: 19px; }
+.bn-ft__svg--m { display: none !important; }
+
+.bn-ft__bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+.bn-ft__badges { display: flex; align-items: center; }
+.bn-ft__trust { display: none; }
+.bn-ft__pay { display: block; }
+.bn-ft__pay img { display: block; width: 416px; height: 37.5px; margin: -4px; }
+.bn-ft__legal { display: flex; align-items: center; }
+.bn-ft__lang, .bn-ft__rule, .bn-ft__copy--m { display: none; }
+.bn-ft__copy { margin: 0; font-family: var(--bn-font-ui); font-weight: 400; font-size: 20px; line-height: normal; color: var(--bn-white); white-space: nowrap; }
+
+@media (max-width: 1023px) {
+  .bn-ft { display: block; min-height: 0; padding: 16px; }
+  .bn-ft__in { padding: 0; max-width: 408px; transform: none; }
+  .bn-ft__top { display: grid; grid-template-columns: 1fr 159px; column-gap: 24px; row-gap: 0;
+    grid-template-areas: "brand brand" "company links" "contact contact"; }
+  .bn-ft__brand { grid-area: brand; align-items: center; gap: 0; }
+  .bn-ft__col--company { grid-area: company; }
+  .bn-ft__col--links { grid-area: links; }
+  .bn-ft__col--contact { grid-area: contact; }
+  .bn-ft__logo { width: 78px; height: 58px; }
+  .bn-ft .bn-ft__about { width: 100%; margin-top: 8px; font-family: var(--bn-font-ui); font-weight: 700; line-height: 22.4px; color: #f0f0e4; text-align: center; min-height: 68px; }
+  .bn-ft__social { margin-top: 17px; }
+  .bn-ft__soc { background: rgba(255, 255, 255, .15); border: .5px solid var(--bn-black); }
+  .bn-ft__mask { background: #f0f0e4; }
+  .bn-ft__svg--d { display: none !important; }
+  .bn-ft__svg--m { display: block !important; }
+  .bn-ft__top { padding-top: 0; }
+  .bn-ft__col--company, .bn-ft__col--links { margin-top: 17px; }
+  .bn-ft__h { font-family: var(--bn-font-ar); font-weight: 400; }
+  .bn-ft__col--company .bn-ft__h { font-size: 0; height: 20px; }
+  .bn-ft__col--company .bn-ft__h::after { content: attr(data-m); font-size: var(--bn-fs-sm); }
+
+  .bn-ft__bottom { flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; margin-top: 17px; }
+  .bn-ft__badges { flex-direction: column; gap: 20px; padding: 16px 0; width: 100%; }
+  .bn-ft__trust { display: block; width: 100%; max-width: 408px; height: auto; }
+  .bn-ft__pay img { width: 342px; height: 30px; margin: -4px 0; }
+  .bn-ft__legal { flex-direction: column; gap: 8px; width: 100%; margin-top: 17px; }
+  .bn-ft__lang { display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px; border: 0; background: none; cursor: pointer; color: var(--bn-white);
+    font-family: var(--bn-font-hacen); font-size: 14px; line-height: 15.75px; }
+  .bn-ft__lang img { width: 15px; height: 15px; }
+  .bn-ft__lang-sep { margin-inline-start: 3.675px; padding-inline: 4.5px 3.75px; border-inline-start: .75px solid var(--bn-white); }
+  .bn-ft__rule { display: block; width: 100%; height: 0; margin: 0 0 16px; border: 0; border-top: .617px solid var(--bn-white); }
+  .bn-ft__copy--d { display: none; }
+  .bn-ft__copy--m { display: block; font-weight: 500; font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); text-align: center; }
+}
+
+/* small laptops (1024–1279): tighten the desktop header so it never overflows */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .bn-hd__row--desk { padding-inline: 24px; }
+  .bn-hd__nav { gap: 12px; }
+  .bn-hd__link { font-size: 15px; }
+}

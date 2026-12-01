@@ -1,0 +1,86 @@
+/* ==========================================================
+   Bunna × Salla — design tokens (from Figma "Moor Kits — High Conversion Redesign")
+   ========================================================== */
+:root {
+  --bn-main: #aad59c;            /* "Main " */
+  --bn-brown: #76483f;           /* "2" */
+  --bn-gold: #f2b542;            /* "3" */
+  --bn-dark: #322f31;            /* Primary colors/dark brown */
+  --bn-black: #000000;
+  --bn-white: #ffffff;
+  --bn-stone-300: #d6d3d1;
+  --bn-stone-500: #79716b;
+  --bn-stone-600: #57534d;       /* also Text/H2 */
+  --bn-stone-800: #292524;
+  --bn-taupe-100: #f3f1f1;
+  --bn-neutral-50: #fafafa;
+  --bn-neutral-300: #d4d4d4;
+  --bn-neutral-700: #404040;
+  --bn-neutral-800: #262626;
+  --bn-border: #dedede;          /* control/border */
+
+  /* Type scale (font/size, font/leading) */
+  --bn-fs-xs: 12px;  --bn-lh-3: 12px; --bn-lh-4: 16px;
+  --bn-fs-sm: 14px;  --bn-lh-5: 20px;
+  --bn-fs-base: 16px; --bn-lh-6: 24px;
+  --bn-fs-xl: 20px;  --bn-lh-7: 28px;
+  --bn-fs-2xl: 24px; --bn-lh-8: 32px;
+  --bn-fs-3xl: 30px; --bn-lh-9: 36px;
+
+  /* Fonts. Figma uses licensed fonts (Expo Arabic, DIN Next LT W23, Hacen Tunisia Lt).
+     They are listed first so they apply once the store owner supplies the files (see fonts.css);
+     Cairo / Cabinet Grotesk are the free fallbacks loaded today. */
+  --bn-font-ar: "Expo Arabic", "Cairo", system-ui, sans-serif;
+  --bn-font-ui: "Cabinet Grotesk", "Expo Arabic", "Cairo", system-ui, sans-serif;
+  --bn-font-din: "DIN Next LT W23", "Cairo", system-ui, sans-serif;
+  --bn-font-hacen: "Hacen Tunisia Lt", "Cairo", system-ui, sans-serif;
+  --bn-font-cairo: "Cairo", system-ui, sans-serif;
+
+  --bn-page: 1440px;
+  --bn-gutter: 56px;             /* desktop side padding in every Figma frame */
+  --bn-content: 1328px;
+}
+@media (max-width: 767px) {
+  :root { --bn-gutter: 16px; }
+}
+
+/* ---------- shared layout ---------- */
+.bn-root { direction: rtl; font-family: var(--bn-font-ui); color: var(--bn-black); }
+.bn-root *, .bn-root *::before, .bn-root *::after { box-sizing: border-box; }
+.bn-root img { max-width: none; }
+.bn-root a { color: inherit; text-decoration: none; }
+.bn-root p, .bn-root h1, .bn-root h2, .bn-root h3 { margin: 0; }
+.bn-container { width: 100%; max-width: var(--bn-page); margin: 0 auto; padding-inline: var(--bn-gutter); }
+.bn-ic { display: block; flex: none; }
+
+/* When BN has taken over a page, hide the theme's own blocks in <main>. */
+html.bn-on main > :not(.bn-root):not(salla-hook):not(script):not(style) { display: none !important; }
+
+/* ---------- price ---------- */
+.bn-price { display: inline-flex; align-items: center; gap: 4px; direction: rtl; }
+.bn-price__num { font-family: var(--bn-font-ui); font-weight: 500; font-size: var(--bn-fs-xl); line-height: var(--bn-lh-7); }
+.bn-price__sar { width: 14px; height: 16px; }
+
+/* ---------- section heading row (title + "view all") ---------- */
+.bn-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bn-sec-title { font-family: var(--bn-font-ar); font-weight: 500; font-size: var(--bn-fs-2xl); line-height: var(--bn-lh-8); color: var(--bn-black); }
+
+/* ---------- buttons ---------- */
+.bn-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-sizing: border-box; height: 40px; padding: 0 12px; border: 1px solid var(--bn-black); background: var(--bn-white); color: var(--bn-black);
+  font-family: var(--bn-font-din); font-weight: 500; font-size: var(--bn-fs-base); line-height: var(--bn-lh-6);
+  cursor: pointer; transition: background .2s, color .2s;
+}
+.bn-btn:hover { background: var(--bn-black); color: var(--bn-white); }
+.bn-btn.is-loading { opacity: .6; pointer-events: none; }
+.bn-btn--dark { background: var(--bn-black); color: var(--bn-white); }
+.bn-btn--dark:hover { background: var(--bn-dark); }
+
+/* The store's original custom JS ("origins" helper) tags any section mentioning several countries and
+   injects a heading + padding. Inside the new design that hits the hero — undo it here. */
+.bn-root .bunna-origins-heading, .bn-root .bunna-tabs-wrapper { display: none !important; }
+.bn-root .bunna-origins-section { padding-top: 0 !important; padding-bottom: 0 !important; }
+/* The original custom CSS hides "main section:nth-of-type(5|6)" (old 250g/1kg tab toggle). Our pages use
+   <section>s too, so the 5th/6th of them would stay invisible — reveal them. */
+html.bn-on main .bn-root section:nth-of-type(5), html.bn-on main .bn-root section:nth-of-type(6) { opacity: 1 !important; transform: none !important; }

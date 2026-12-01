@@ -1,0 +1,48 @@
+/* Product card — Figma 33:3706 */
+.bn-card { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; color: var(--bn-black); }
+.bn-card__media { position: relative; width: 100%; aspect-ratio: 310 / 316; overflow: hidden; background: var(--bn-taupe-100); }
+.bn-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform .35s ease; }
+.bn-card:hover .bn-card__img { transform: scale(1.03); }
+
+.bn-card__fabs { position: absolute; left: 12px; top: 8px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+.bn-card__fab {
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 90px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .3); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.bn-card__fab img { width: 20px; height: 20px; }
+.bn-card__fab.is-on { background: var(--bn-main); }
+
+.bn-card__body { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.bn-card__info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow: hidden; }
+.bn-card__name { width: 100%; font-family: var(--bn-font-ui); font-weight: 500; font-size: var(--bn-fs-base); line-height: var(--bn-lh-6); text-align: right; }
+
+.bn-card__chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }
+.bn-chip { display: inline-flex; align-items: center; gap: 2px; padding: 4px; background: var(--bn-taupe-100); }
+.bn-chip__txt { font-family: var(--bn-font-ui); font-weight: 500; font-size: var(--bn-fs-xs); line-height: var(--bn-lh-3); color: var(--bn-stone-600); white-space: nowrap; }
+.bn-chip__ic { display: block; flex: none; }
+
+.bn-stars { display: inline-flex; align-items: center; gap: 2px; }
+.bn-stars__val { font-family: var(--bn-font-hacen); font-size: var(--bn-fs-sm); line-height: var(--bn-lh-5); color: var(--bn-dark); }
+.bn-stars__s { width: 16px; height: 16px; }
+.bn-stars__s.is-empty { opacity: .25; filter: grayscale(1); }
+
+.bn-card__price { display: flex; align-items: center; gap: 8px; height: 22px; }
+.bn-card__was { font-size: var(--bn-fs-sm); color: var(--bn-stone-500); }
+.bn-card__add { width: 100%; }
+
+/* listing grids */
+.bn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 29.33px; }
+@media (max-width: 1023px) { .bn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; } }
+@media (max-width: 767px) { .bn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } }
+
+/* Standard card size: every card in a row/rail gets the same width (set per rail) and the same height —
+   one-line title, one line per chip row, and the price + button pinned to the bottom. */
+.bn-card { height: 100%; min-width: 0; }
+.bn-card__body { flex: 1 1 auto; }
+.bn-card__info { flex: 1 1 auto; min-width: 0; width: 100%; }
+.bn-card__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+.bn-card__chips { flex-wrap: nowrap; overflow: hidden; max-width: 100%; flex: none; }
+.bn-chip { flex: none; }
+.bn-card__price { margin-top: auto; }
+.bn-grid > .bn-card, .bn-home-track > .bn-card, .bn-homeb-box__track > .bn-card, .bn-pdp-rel__grid > .bn-card { align-self: stretch; }

@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18.6613" height="18.6613" viewBox="0 0 18.6613 18.6613" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask">
+<g id="icon-s-instagram.svg fill" clip-path="url(#clip0_0_99)">
+<g id="Component 1">
+<g id="Clip path group">
+<mask id="mask0_0_99" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="19" height="19">
+<g id="a">
+<path id="Vector" d="M18.1124 0.548861H0.548861V18.1124H18.1124V0.548861Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_99)">
+<g id="Group">
+<path id="Vector_2" d="M12.9893 2.01267H5.67121C3.65035 2.01267 2.01214 3.65089 2.01214 5.67174V12.9899C2.01214 15.0107 3.65035 16.6489 5.67121 16.6489H12.9893C15.0103 16.6489 16.6484 15.0107 16.6484 12.9899V5.67174C16.6484 3.65089 15.0103 2.01267 12.9893 2.01267Z" stroke-width="1.46363" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+<path id="Vector_3" d="M12.258 8.86981C12.3484 9.47886 12.2443 10.1009 11.9608 10.6474C11.6771 11.1939 11.2285 11.6371 10.6785 11.9139C10.1285 12.1908 9.50529 12.2871 8.89739 12.1893C8.2895 12.0914 7.72793 11.8045 7.29256 11.3691C6.85718 10.9337 6.57017 10.3721 6.47237 9.76425C6.37455 9.15636 6.4709 8.5331 6.74771 7.98313C7.02453 7.43316 7.46772 6.98447 8.01424 6.70089C8.56075 6.41732 9.18277 6.31329 9.79182 6.40359C10.4131 6.49573 10.9882 6.78522 11.4323 7.22931C11.8765 7.67341 12.1659 8.24856 12.258 8.86981Z" stroke-width="1.46363" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_99">
+<rect width="18.6613" height="18.6613" fill="white"/>
+</clipPath>
+</defs>
+</svg>
